@@ -22,3 +22,17 @@ jobs:
       - run: npm ci
       - run: node --test tests/tab-history.test.cjs
       - run: npm run build
+  chromium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 6e87a23bbc82257c279bc96a7019bd646e4dd5e0
+          path: extension
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/chromium-smoke.cjs extension
