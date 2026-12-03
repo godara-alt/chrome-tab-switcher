@@ -1,0 +1,22 @@
+name: Verify tab history on macOS Intel
+on:
+  push:
+    branches: [verify/tab-history-macos-intel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6e87a23bbc82257c279bc96a7019bd646e4dd5e0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sw_vers && uname -m && git rev-parse HEAD
+      - run: npm ci
+      - run: node --test tests/tab-history.test.cjs
+      - run: npm run build
